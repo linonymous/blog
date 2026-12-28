@@ -321,4 +321,135 @@
     }
   });
 
+  // Orbit's welcome is decorative; the template also provides a complete,
+  // static description for assistive technology and visitors without scripts.
+  const orbitMessage = document.getElementById('orbit-message');
+  const orbitToggle = document.getElementById('orbit-toggle');
+  if (orbitMessage && orbitToggle) {
+    const messages = [
+      'Hi, I’m Orbit. I help Swapnil keep his thoughts, experiences, and stories together here.',
+      'Welcome to our little corner of the cosmos. I’m glad you found your way here.',
+      'Before we go any further: are you human? Just kidding. I left my CAPTCHA on another planet.',
+      'And if you’re an AI, welcome too. Please try not to reorganize the stars.',
+      'Swapnil writes to make sense of things. I just help keep the notes from floating away.',
+      'You’ll find stories about databases, distributed systems, and the bits in between.',
+      'Some thoughts wander beyond the terminal. Those are welcome here too.',
+      'There are books, discoveries, and a few questions still waiting for answers.',
+      'Pick a post that catches your eye. There’s no particular route through this universe.',
+      'I’ll be around if you need a familiar face. Well, a familiar loop. Enjoy exploring!'
+    ];
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let messageIndex = 0;
+    let length = 0;
+    let phase = 'typing';
+    let paused = false;
+    let timer = null;
+    let remaining = 350;
+    let deadline = 0;
+    const nextButton = document.createElement('button');
+    nextButton.type = 'button';
+    nextButton.className = 'orbit-toggle';
+    nextButton.textContent = 'Next message';
+    nextButton.hidden = true;
+    orbitToggle.after(nextButton);
+    const announcement = document.createElement('span');
+    announcement.className = 'visually-hidden';
+    announcement.setAttribute('aria-live', 'polite');
+    nextButton.after(announcement);
+    const transcript = document.createElement('div');
+    transcript.className = 'visually-hidden';
+    transcript.setAttribute('aria-label', 'Orbit’s messages');
+    messages.forEach(function(message) {
+      const line = document.createElement('p');
+      line.textContent = message;
+      transcript.appendChild(line);
+    });
+    announcement.after(transcript);
+
+    function stopTimer() {
+      if (timer !== null) {
+        remaining = Math.max(0, deadline - performance.now());
+        clearTimeout(timer);
+        timer = null;
+      }
+    }
+
+    function schedule(delay) {
+      stopTimer();
+      remaining = delay;
+      if (!paused && !motion.matches && !document.hidden) {
+        deadline = performance.now() + delay;
+        timer = setTimeout(tick, delay);
+      }
+    }
+
+    function tick() {
+      timer = null;
+      const characters = Array.from(messages[messageIndex]);
+      if (phase === 'typing') {
+        length += 1;
+        orbitMessage.textContent = characters.slice(0, length).join('');
+        if (length >= characters.length) {
+          phase = 'erasing';
+          // Give visitors time to read after the sentence is fully written.
+          const readingTime = messages[messageIndex].split(/\s+/).length * 300;
+          schedule(Math.max(8000, readingTime));
+        } else {
+          schedule(38);
+        }
+      } else {
+        length -= 1;
+        orbitMessage.textContent = characters.slice(0, length).join('');
+        if (length <= 0) {
+          messageIndex = (messageIndex + 1) % messages.length;
+          phase = 'typing';
+          schedule(450);
+        } else {
+          schedule(15);
+        }
+      }
+    }
+
+    function updateMotion() {
+      stopTimer();
+      orbitToggle.hidden = motion.matches;
+      nextButton.hidden = !motion.matches;
+      announcement.textContent = '';
+      if (motion.matches) {
+        messageIndex = 0;
+        length = messages[0].length;
+        phase = 'erasing';
+        orbitMessage.textContent = messages[0];
+      } else {
+        paused = false;
+        orbitToggle.textContent = 'Pause';
+        orbitToggle.setAttribute('aria-label', 'Pause Orbit’s messages');
+        messageIndex = 0;
+        length = 0;
+        phase = 'typing';
+        orbitMessage.textContent = '';
+        schedule(350);
+      }
+    }
+
+    orbitToggle.addEventListener('click', function() {
+      paused = !paused;
+      orbitToggle.textContent = paused ? 'Resume' : 'Pause';
+      orbitToggle.setAttribute('aria-label', paused ? 'Resume Orbit’s messages' : 'Pause Orbit’s messages');
+      if (paused) stopTimer();
+      else schedule(remaining);
+    });
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) stopTimer();
+      else schedule(remaining);
+    });
+    nextButton.addEventListener('click', function() {
+      messageIndex = (messageIndex + 1) % messages.length;
+      orbitMessage.textContent = messages[messageIndex];
+      announcement.textContent = 'Orbit: ' + messages[messageIndex];
+    });
+    motion.addEventListener('change', updateMotion);
+    updateMotion();
+  }
+
 })();

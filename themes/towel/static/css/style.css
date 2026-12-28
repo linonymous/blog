@@ -86,7 +86,7 @@
 }
 
 /* ================================
-   Space Background - Stars & Comet
+   Space Background - Aurora & Meteors
    ================================ */
 
 .space-bg {
@@ -98,7 +98,7 @@
   pointer-events: none;
   z-index: -1;
   overflow: hidden;
-  background-color: var(--color-bg);
+  background: radial-gradient(ellipse at 50% 0%, #101e31 0%, #0a0a1a 75%);
 }
 
 [data-theme="light"] .space-bg {
@@ -130,7 +130,7 @@
     radial-gradient(1px 1px at 370px 60px, #fff, transparent),
     radial-gradient(2px 2px at 450px 200px, rgba(255,255,255,0.8), transparent);
   background-size: 500px 300px;
-  animation: twinkle 4s ease-in-out infinite;
+
 }
 
 .stars2 {
@@ -141,7 +141,7 @@
     radial-gradient(2px 2px at 350px 90px, rgba(255,255,255,0.4), transparent),
     radial-gradient(1px 1px at 420px 250px, rgba(255,255,255,0.6), transparent);
   background-size: 450px 350px;
-  animation: twinkle 5s ease-in-out infinite 1s;
+
 }
 
 .stars3 {
@@ -151,210 +151,112 @@
     radial-gradient(2px 2px at 280px 150px, rgba(255,255,255,0.6), transparent),
     radial-gradient(1px 1px at 380px 280px, rgba(255,255,255,0.5), transparent);
   background-size: 400px 400px;
-  animation: twinkle 6s ease-in-out infinite 2s;
+
 }
 
-@keyframes twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-/* Comets */
-.comet,
-.comet2,
-.comet3,
-.comet4,
-.comet5 {
+/* A broad curved veil and fine vertical rays give the aurora its curtain shape. */
+.aurora {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 250px;
-  height: 3px;
-  background: linear-gradient(to right, transparent, rgba(255,255,255,0.8), #818cf8);
-  border-radius: 50%;
-  filter: blur(1px);
+  inset: -15% -20% 5%;
+  opacity: 0.85;
+  background:
+    radial-gradient(ellipse 55% 32% at 25% 30%, rgba(35, 154, 129, 0.16), transparent 72%),
+    radial-gradient(ellipse 50% 28% at 72% 25%, rgba(59, 112, 172, 0.14), transparent 75%);
+}
+
+.aurora::before,
+.aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.aurora::before {
+  background:
+    radial-gradient(ellipse 67% 53% at 50% 0%,
+      transparent 37%, rgba(52, 215, 164, 0.03) 43%,
+      rgba(72, 224, 174, 0.28) 51%, rgba(48, 176, 161, 0.14) 57%,
+      rgba(72, 105, 181, 0.07) 65%, transparent 73%);
+  filter: blur(17px);
+  transform: rotate(-10deg);
+}
+
+.aurora::after {
+  background: repeating-linear-gradient(94deg,
+    transparent 0, rgba(100, 246, 193, 0.12) 3px,
+    transparent 11px, rgba(85, 226, 188, 0.18) 17px,
+    transparent 27px, transparent 38px);
+  -webkit-mask-image: radial-gradient(ellipse 67% 55% at 50% 0%, transparent 35%, #000 51%, transparent 72%);
+  mask-image: radial-gradient(ellipse 67% 55% at 50% 0%, transparent 35%, #000 51%, transparent 72%);
+  filter: blur(5px);
+  transform: rotate(-10deg);
+}
+
+/* Each meteor flares briefly, then leaves the sky quiet between passes. */
+.meteor {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--length);
+  height: 1px;
   opacity: 0;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(170, 210, 235, 0.3) 45%, rgba(242, 250, 255, 0.95));
+  transform: rotate(30deg);
+  transform-origin: right center;
 }
 
-.comet {
-  animation: comet 8s linear infinite;
-}
-
-.comet2 {
-  width: 180px;
-  height: 2px;
-  animation: comet2 10s linear infinite;
-  animation-delay: 2s;
-}
-
-.comet3 {
-  width: 200px;
-  height: 2px;
-  animation: comet3 9s linear infinite;
-  animation-delay: 4s;
-}
-
-.comet4 {
-  width: 160px;
-  height: 2px;
-  animation: comet4 11s linear infinite;
-  animation-delay: 6s;
-}
-
-.comet5 {
-  width: 220px;
-  height: 3px;
-  animation: comet5 7s linear infinite;
-  animation-delay: 3s;
-}
-
-.comet::before,
-.comet2::before,
-.comet3::before,
-.comet4::before,
-.comet5::before {
+.meteor::after {
   content: '';
   position: absolute;
   right: 0;
-  top: -5px;
-  width: 12px;
-  height: 12px;
-  background: radial-gradient(circle, #fff 0%, #818cf8 50%, transparent 100%);
+  top: -1px;
+  width: 3px;
+  height: 3px;
   border-radius: 50%;
-  box-shadow: 0 0 15px 4px rgba(129, 140, 248, 0.7);
+  background: #fff;
+  box-shadow: 0 0 5px 1px rgba(185, 220, 255, 0.65);
 }
 
-.comet2::before {
-  width: 10px;
-  height: 10px;
-  top: -4px;
-  box-shadow: 0 0 12px 3px rgba(129, 140, 248, 0.6);
+.meteor:nth-child(1) { --x: 13%; --y: 15%; --length: 105px; --duration: 13s; --delay: 0.5s; }
+.meteor:nth-child(2) { --x: 55%; --y: 10%; --length: 75px; --duration: 17s; --delay: 3s; }
+.meteor:nth-child(3) { --x: 30%; --y: 38%; --length: 125px; --duration: 19s; --delay: 5.8s; }
+.meteor:nth-child(4) { --x: 72%; --y: 29%; --length: 90px; --duration: 15s; --delay: 8s; }
+.meteor:nth-child(5) { --x: 6%; --y: 55%; --length: 65px; --duration: 21s; --delay: 10.5s; }
+.meteor:nth-child(6) { --x: 49%; --y: 55%; --length: 110px; --duration: 23s; --delay: 12s; }
+.meteor:nth-child(7) { --x: 80%; --y: 48%; --length: 70px; --duration: 18s; --delay: 14s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 0.4; }
 }
 
-.comet3::before {
-  width: 11px;
-  height: 11px;
-  top: -4px;
-  box-shadow: 0 0 14px 3px rgba(129, 140, 248, 0.65);
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(-2%, 0, 0) rotate(-10deg) scale(1); opacity: 0.65; }
+  50% { transform: translate3d(3%, 3%, 0) rotate(-5deg) scale(1.08, 0.9); opacity: 1; }
 }
 
-.comet4::before {
-  width: 9px;
-  height: 9px;
-  top: -3px;
-  box-shadow: 0 0 10px 2px rgba(129, 140, 248, 0.55);
+@keyframes aurora-drift-reverse {
+  0%, 100% { transform: translate3d(1%, 0, 0) rotate(-10deg); opacity: 0.7; }
+  50% { transform: translate3d(-4%, -2%, 0) rotate(-5deg) scale(1.1, 1.05); opacity: 1; }
 }
 
-.comet5::before {
-  width: 13px;
-  height: 13px;
-  top: -5px;
-  box-shadow: 0 0 16px 4px rgba(129, 140, 248, 0.75);
+@keyframes meteor-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(30deg); }
+  1.5% { opacity: 0.9; }
+  6% { opacity: 0.7; }
+  9%, 100% { opacity: 0; transform: translate3d(clamp(120px, 18vw, 260px), clamp(69px, 10.4vw, 150px), 0) rotate(30deg); }
 }
 
-@keyframes comet {
-  0% {
-    transform: translateX(-100vw) translateY(-50px) rotate(35deg);
-    opacity: 0;
-  }
-  3% {
-    opacity: 1;
-  }
-  40% {
-    opacity: 1;
-  }
-  45% {
-    transform: translateX(100vw) translateY(100vh) rotate(35deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(100vw) translateY(100vh) rotate(35deg);
-    opacity: 0;
-  }
-}
-
-@keyframes comet2 {
-  0% {
-    transform: translateX(-80vw) translateY(-30px) rotate(40deg);
-    opacity: 0;
-  }
-  3% {
-    opacity: 0.8;
-  }
-  35% {
-    opacity: 0.8;
-  }
-  40% {
-    transform: translateX(120vw) translateY(90vh) rotate(40deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(120vw) translateY(90vh) rotate(40deg);
-    opacity: 0;
-  }
-}
-
-@keyframes comet3 {
-  0% {
-    transform: translateX(-120vw) translateY(-20px) rotate(32deg);
-    opacity: 0;
-  }
-  3% {
-    opacity: 0.9;
-  }
-  38% {
-    opacity: 0.9;
-  }
-  43% {
-    transform: translateX(80vw) translateY(110vh) rotate(32deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(80vw) translateY(110vh) rotate(32deg);
-    opacity: 0;
-  }
-}
-
-@keyframes comet4 {
-  0% {
-    transform: translateX(-60vw) translateY(-40px) rotate(38deg);
-    opacity: 0;
-  }
-  3% {
-    opacity: 0.7;
-  }
-  32% {
-    opacity: 0.7;
-  }
-  38% {
-    transform: translateX(140vw) translateY(85vh) rotate(38deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(140vw) translateY(85vh) rotate(38deg);
-    opacity: 0;
-  }
-}
-
-@keyframes comet5 {
-  0% {
-    transform: translateX(-140vw) translateY(-60px) rotate(30deg);
-    opacity: 0;
-  }
-  3% {
-    opacity: 1;
-  }
-  42% {
-    opacity: 1;
-  }
-  48% {
-    transform: translateX(60vw) translateY(95vh) rotate(30deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(60vw) translateY(95vh) rotate(30deg);
-    opacity: 0;
-  }
+/* No animation work is scheduled in light mode or for reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="dark"] .stars { animation: twinkle 8s ease-in-out infinite; }
+  [data-theme="dark"] .stars2 { animation: twinkle 10s ease-in-out infinite 1s; }
+  [data-theme="dark"] .stars3 { animation: twinkle 12s ease-in-out infinite 2s; }
+  [data-theme="dark"] .aurora::before { animation: aurora-drift 28s ease-in-out infinite; }
+  [data-theme="dark"] .aurora::after { animation: aurora-drift-reverse 36s ease-in-out infinite; }
+  [data-theme="dark"] .meteor { animation: meteor-fall var(--duration) linear var(--delay) infinite; }
 }
 
 /* ================================
@@ -484,7 +386,13 @@ img {
 }
 
 .logo-icon {
-  font-size: 1.5rem;
+  width: 2rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+[data-theme="dark"] .logo-icon {
+  filter: drop-shadow(0 0 5px rgba(86, 218, 193, .45));
 }
 
 .nav {
@@ -712,13 +620,74 @@ img {
    ================================ */
 
 .hero {
-  padding: var(--spacing-xl) 0;
+  padding: clamp(3.5rem, 7vw, 6.5rem) 0;
   background: transparent;
   border-bottom: 1px solid var(--color-border);
 }
 
+.orbit-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
 .hero-content {
   max-width: 640px;
+}
+
+.orbit-eyebrow, .orbit-transmission-header, .orbit-portrait-label, .orbit-toggle {
+  font-family: var(--font-display);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+.orbit-eyebrow { color: var(--color-text-secondary); margin-bottom: 1.5rem; }
+.orbit-status-dot { display: inline-block; width: 7px; height: 7px; margin-right: .6rem; border-radius: 50%; background: #36a997; }
+.orbit-heading { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 4.5rem); letter-spacing: -.055em; line-height: 1.09; color: var(--color-text); }
+.orbit-heading span { color: var(--color-accent); }
+.orbit-intro { margin-top: 1.1rem; color: var(--color-text-secondary); font-size: 1.12rem; }
+.orbit-transmission { position: relative; margin: 2rem 0 1.75rem; padding: 1.1rem 1.25rem; border: 1px solid var(--color-border); border-radius: 12px; background: rgba(255,255,255,.4); }
+[data-theme="dark"] .orbit-transmission { background: rgba(10,15,32,.55); border-color: rgba(124,164,178,.24); }
+.orbit-transmission-header { display: flex; justify-content: space-between; gap: 1rem; color: var(--color-text-tertiary); }
+.orbit-prompt { color: #37a798; font-size: 1rem; }
+.orbit-separator { opacity: .5; padding: 0 .3rem; }
+.orbit-message-line { min-height: 5.5em; margin: .8rem 0 .6rem; color: var(--color-text); font-family: var(--font-display); font-size: .9rem; line-height: 1.8; }
+.orbit-cursor { display: inline-block; width: .55em; height: 1em; vertical-align: -.1em; margin-left: 3px; background: #35ac99; }
+.orbit-toggle { padding: .3rem 0; border: 0; background: transparent; color: var(--color-text-secondary); letter-spacing: .02em; cursor: pointer; }
+.orbit-toggle:hover { color: var(--color-accent); }
+.orbit-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.orbit-portrait { position: relative; display: grid; place-items: center; min-height: 330px; isolation: isolate; }
+.orbit-halo { position: absolute; width: 75%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(114,139,228,.18), rgba(67,183,166,.06) 50%, transparent 72%); }
+.orbit-ring { position: absolute; width: 82%; aspect-ratio: 1; border: 1px solid rgba(100,120,165,.22); border-radius: 50%; }
+.orbit-ring-one { transform: rotate(-25deg) scaleY(.7); }
+.orbit-ring-two { transform: rotate(40deg) scaleY(.7); }
+.orbit-mark { position: relative; width: min(75%, 270px); overflow: visible; }
+.orbit-spark { position: absolute; color: #5b77b7; font-size: .9rem; }
+.orbit-spark-one { top: 21%; right: 22%; }.orbit-spark-two { left: 12%; top: 50%; }.orbit-spark-three { bottom: 23%; right: 17%; font-size: .6rem; }
+.orbit-portrait-label { position: absolute; bottom: 4%; color: var(--color-text-tertiary); font-size: .6rem; }
+.orbit-portrait-label span { color: #36a997; }
+[data-theme="dark"] .orbit-halo { background: radial-gradient(circle, rgba(52,207,178,.25), rgba(78,110,222,.1) 45%, transparent 72%); filter: blur(12px); }
+[data-theme="dark"] .orbit-mark { filter: drop-shadow(0 0 12px rgba(86,218,193,.55)) drop-shadow(0 0 28px rgba(98,130,255,.28)); }
+[data-theme="dark"] .orbit-spark { color: #a6f5e6; text-shadow: 0 0 9px #70f1d5; }
+@keyframes orbit-blink { 50% { opacity: 0; } }
+@keyframes orbit-sparkle { 50% { opacity: .25; transform: scale(.7); } }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-cursor { animation: orbit-blink 1s step-end infinite; }
+  [data-theme="dark"] .orbit-spark { animation: orbit-sparkle 2.7s ease-in-out infinite; }
+  [data-theme="dark"] .orbit-spark-two { animation-delay: .8s; }
+  [data-theme="dark"] .orbit-spark-three { animation-delay: 1.6s; }
+}
+@media (prefers-reduced-motion: reduce) { .orbit-cursor { display: none; } }
+@media (max-width: 700px) {
+  .orbit-hero { grid-template-columns: 1fr; gap: 1rem; }
+  .orbit-portrait { grid-row: 1; min-height: 190px; }
+  .orbit-mark { width: min(55%, 190px); }
+  .orbit-ring { width: min(67%, 230px); }
+  .orbit-halo { width: min(67%, 230px); }
+  .orbit-portrait-label { bottom: 0; }
+  .orbit-spark-one { top: 12%; right: 23%; }.orbit-spark-two { left: 25%; }.orbit-spark-three { right: 24%; }
+  .orbit-eyebrow { margin-bottom: 1rem; }
 }
 
 .hero-title {

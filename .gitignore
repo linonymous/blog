@@ -4,6 +4,7 @@ resources/_gen/
 
 # Hugo cache
 .hugo_build.lock
+.tools/
 
 # OS files
 .DS_Store

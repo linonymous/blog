@@ -1,17 +1,16 @@
 {{ define "main" }}
 <section class="hero">
   <div class="container">
+    <div class="orbit-hero">
     <div class="hero-content">
-      <h1 class="hero-title">
-        <span class="hero-greeting">Welcome to</span>
-        <span class="hero-name">The Towel</span>
-      </h1>
-      <p class="hero-tagline">Don't Panic!</p>
-      <p class="hero-bio">
-        Hitchhiking through the galaxy of distributed systems, databases, and backend engineering.
-        This is where I document my learnings, break down complex topics, and navigate
-        the vast universe of code. Always know where your towel is.
-      </p>
+      <p class="orbit-eyebrow"><span class="orbit-status-dot"></span> A MESSAGE FROM ORBIT</p>
+      <h1 class="orbit-heading">Hello, fellow<br><span>wanderer.</span></h1>
+      <p class="orbit-intro">A little guide to Swapnil’s corner of the cosmos.</p>
+      <div class="orbit-transmission">
+        <div class="orbit-transmission-header"><span><span class="orbit-prompt">✳</span> ORBIT <span class="orbit-separator">/</span> TRANSMISSION</span></div>
+        <p class="orbit-message-line"><span class="visually-hidden">Orbit says: Welcome to Swapnil’s corner of the cosmos, where he shares his thoughts, experiences and writing about technology and life.</span><span aria-hidden="true"><span id="orbit-message">Hi, I’m Orbit. I help Swapnil keep his thoughts, experiences, and stories together here.</span><span class="orbit-cursor"></span></span></p>
+        <button class="orbit-toggle" id="orbit-toggle" type="button" hidden>Pause animation</button>
+      </div>
       <div class="hero-links">
         <a href="https://github.com/{{ .Site.Params.github }}" class="btn btn-outline" target="_blank" rel="noopener">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -26,6 +25,22 @@
           Twitter
         </a>
       </div>
+    </div>
+    <div class="orbit-portrait" aria-hidden="true">
+      <div class="orbit-halo"></div>
+      <div class="orbit-ring orbit-ring-one"></div><div class="orbit-ring orbit-ring-two"></div>
+      <span class="orbit-spark orbit-spark-one">✦</span><span class="orbit-spark orbit-spark-two">✧</span><span class="orbit-spark orbit-spark-three">✦</span>
+      <svg class="orbit-mark" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="orbit-ribbon" x1="25" y1="35" x2="195" y2="125" gradientUnits="userSpaceOnUse"><stop stop-color="#7C83F5"/><stop offset=".52" stop-color="#40BBAE"/><stop offset="1" stop-color="#7984ED"/></linearGradient></defs>
+        <path d="M110 80C92 54 78 41 56 41 34 41 19 58 19 80s15 39 37 39c22 0 36-13 54-39s32-39 54-39c22 0 37 17 37 39s-15 39-37 39c-22 0-36-13-54-39Z" stroke="url(#orbit-ribbon)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M95 101C100 95 105 87 110 80s10-15 15-21" stroke="var(--color-bg)" stroke-width="24"/>
+        <path d="M95 101C100 95 105 87 110 80s10-15 15-21" stroke="url(#orbit-ribbon)" stroke-width="19"/>
+        <path d="M95 101C100 95 105 87 110 80s10-15 15-21" stroke="#e2fff8" stroke-opacity=".45" stroke-width="2" transform="translate(-5 -4)"/>
+        <path d="M81 48c10 7 19 19 29 32" stroke="#d5f9f2" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+        <path d="M110 80c12 17 21 27 33 33" stroke="#354b9f" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="orbit-portrait-label">YOUR COSMIC COMPANION <span>✦</span></span>
+    </div>
     </div>
   </div>
 </section>

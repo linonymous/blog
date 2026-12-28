@@ -1,6 +1,6 @@
 baseURL = 'https://linonymous.in/'
 languageCode = 'en-us'
-title = 'The Towel'
+title = 'Orbit'
 theme = 'towel'
 paginate = 10
 enableRobotsTXT = true

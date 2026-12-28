@@ -3,10 +3,10 @@
     <div class="footer-content">
       <div class="footer-brand">
         <a href="{{ "" | relURL }}" class="footer-logo">
-          <span class="logo-icon">🚀</span>
-          <span class="logo-text">The Towel</span>
+          {{ partial "orbit-logo.html" "footer" }}
+          <span class="logo-text">{{ .Site.Title }}</span>
         </a>
-        <p class="footer-tagline">Don't Panic!</p>
+        <p class="footer-tagline">{{ .Site.Params.tagline }}</p>
       </div>
 
       <div class="footer-links">

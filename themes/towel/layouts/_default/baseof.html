@@ -29,21 +29,26 @@
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+  <link rel="icon" href="{{ "images/orbit-icon.svg" | relURL }}" type="image/svg+xml">
 
   {{ block "head" . }}{{ end }}
 </head>
 <body>
-  <!-- Space background with stars and comets -->
-  <div class="space-bg">
+  <!-- Decorative night sky -->
+  <div class="space-bg" aria-hidden="true">
+    <div class="aurora"></div>
     <div class="stars"></div>
     <div class="stars2"></div>
     <div class="stars3"></div>
-    <div class="comet"></div>
-    <div class="comet2"></div>
-    <div class="comet3"></div>
-    <div class="comet4"></div>
-    <div class="comet5"></div>
+    <div class="meteors">
+      <div class="meteor"></div>
+      <div class="meteor"></div>
+      <div class="meteor"></div>
+      <div class="meteor"></div>
+      <div class="meteor"></div>
+      <div class="meteor"></div>
+      <div class="meteor"></div>
+    </div>
   </div>
   <div id="reading-progress"></div>
 
